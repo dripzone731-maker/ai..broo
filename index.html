@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Bro — Your Smart AI Assistant</title>
+  <meta name="description" content="AI Bro — Chat, Image Generation, Voice Assistant. Your premium AI in Hindi, Hinglish & English." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ████  SIDEBAR  ████ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <span class="sb-logo-flag">🚩</span>
+      <span class="sb-logo-name">AI Bro</span>
+    </div>
+    <button class="sb-new" id="newChatBtn" title="New Chat">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 5v14M5 12h14"/></svg>
+      New
+    </button>
+  </div>
+
+  <nav class="sb-nav">
+    <button class="sb-nav-item active" data-tab="chat" onclick="App.switchTab('chat',this)">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      AI Chat
+    </button>
+    <button class="sb-nav-item" data-tab="image" onclick="App.switchTab('image',this)">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 16M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      Image Generator
+      <span class="pill-free">FREE</span>
+    </button>
+    <button class="sb-nav-item" data-tab="voice" onclick="App.switchTab('voice',this)">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
+      Voice Assistant
+    </button>
+  </nav>
+
+  <div class="sb-modes">
+    <div class="sb-section-label">Mode</div>
+    <div class="mode-list" id="modeList">
+      <button class="mode-btn active" data-mode="general"    onclick="App.setMode('general',this)">🤖 General AI</button>
+      <button class="mode-btn"        data-mode="hinglish"   onclick="App.setMode('hinglish',this)">🇮🇳 Hinglish</button>
+      <button class="mode-btn"        data-mode="business"   onclick="App.setMode('business',this)">💼 Business</button>
+      <button class="mode-btn"        data-mode="study"      onclick="App.setMode('study',this)">📚 Study Tutor</button>
+      <button class="mode-btn"        data-mode="coding"     onclick="App.setMode('coding',this)">💻 Coding</button>
+      <button class="mode-btn"        data-mode="cooking"    onclick="App.setMode('cooking',this)">🍛 Cooking</button>
+    </div>
+  </div>
+
+  <div class="sb-history">
+    <div class="sb-section-label">History</div>
+    <div id="historyList" class="history-list">
+      <div class="history-empty">No chats yet</div>
+    </div>
+  </div>
+
+  <div class="sb-footer">
+    <div class="user-row">
+      <div class="user-ava">AB</div>
+      <div class="user-meta">
+        <span class="user-name">AI Bro User</span>
+        <span class="user-online">● Online</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ████  MOBILE TOP BAR  ████ -->
+<header class="mob-bar" id="mobBar">
+  <button class="mob-menu" id="mobMenuBtn">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <span class="mob-title" id="mobTitle">AI Bro 🚩</span>
+  <button class="mob-new" id="mobNewBtn">
+    <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14M5 12h14"/></svg>
+  </button>
+</header>
+<div class="sb-mask" id="sbMask" onclick="App.closeSidebar()"></div>
+
+<!-- ████  MAIN  ████ -->
+<main class="main" id="main">
+
+  <!-- ══════ CHAT TAB ══════ -->
+  <section class="tab active" id="tab-chat">
+
+    <!-- Welcome / Empty state -->
+    <div class="welcome" id="welcome">
+      <div class="wlc-inner">
+        <div class="wlc-emoji">🚩</div>
+        <h1 class="wlc-title">Namaste! I'm <em>AI Bro</em></h1>
+        <p class="wlc-sub">Your smart assistant — ask anything in Hindi, Hinglish, or English.</p>
+        <div class="wlc-grid" id="wlcGrid">
+          <button class="wlc-card" onclick="App.prompt('Write a detailed business plan for a chai startup in India')">
+            <span>💼</span><span>Business plan for a chai startup</span>
+          </button>
+          <button class="wlc-card" onclick="App.prompt('Explain quantum computing in very simple terms with an analogy')">
+            <span>🔬</span><span>Explain quantum computing simply</span>
+          </button>
+          <button class="wlc-card" onclick="App.prompt('Mujhe ek powerful motivational quote do Hinglish mein, life ke baare mein')">
+            <span>🇮🇳</span><span>Motivate me in Hinglish!</span>
+          </button>
+          <button class="wlc-card" onclick="App.prompt('Give me the complete recipe for Dal Makhani with tips and tricks')">
+            <span>🍛</span><span>Dal Makhani recipe with tips</span>
+          </button>
+          <button class="wlc-card" onclick="App.prompt('Write a Python function to fetch and parse a JSON API with error handling')">
+            <span>💻</span><span>Python API fetch with error handling</span>
+          </button>
+          <button class="wlc-card" onclick="App.prompt('What are the top 5 AI trends that will dominate 2025 and beyond?')">
+            <span>🚀</span><span>Top AI trends dominating 2025</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div class="msgs-wrap" id="msgsWrap">
+      <div class="msgs" id="msgs"></div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-zone">
+      <div class="input-wrap">
+        <!-- File preview -->
+        <div class="file-preview" id="filePreview" style="display:none">
+          <span id="filePreviewName"></span>
+          <button onclick="App.clearFile()">✕</button>
+        </div>
+        <div class="input-box" id="inputBox">
+          <label class="ib-btn" title="Attach file (PDF/image)">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+            <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.txt" style="display:none" onchange="App.handleFile(this)" />
+          </label>
+          <textarea
+            id="userInput"
+            placeholder="Message AI Bro… (Enter to send, Shift+Enter for new line)"
+            rows="1"
+            onkeydown="App.handleKey(event)"
+            oninput="App.resizeTA(this)"
+          ></textarea>
+          <button class="ib-mic" id="micBtn" title="Voice input" onclick="Voice.toggle()">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
+          </button>
+          <button class="ib-send" id="sendBtn" onclick="App.send()" disabled>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 19V5m-7 7l7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div class="input-meta">
+          <span class="mode-chip" id="modeChip">🤖 General AI</span>
+          <span class="input-note">AI Bro may make mistakes — verify important info.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ IMAGE TAB ══════ -->
+  <section class="tab" id="tab-image">
+    <div class="studio-layout">
+
+      <!-- Left controls -->
+      <div class="studio-left">
+        <div class="studio-title-area">
+          <h2 class="studio-h2">🎨 Image Generator</h2>
+          <p class="studio-p">Powered by <strong>Pollinations AI</strong> — 100% free & unlimited.</p>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-lbl">Describe your image</label>
+          <textarea class="ctrl-ta" id="imgPrompt" rows="4"
+            placeholder="e.g. A majestic tiger in a misty Indian jungle at golden sunrise, cinematic photography, ultra detailed 8K..."></textarea>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <label class="ctrl-lbl">Style</label>
+            <select class="ctrl-sel" id="imgStyle">
+              <option value="">🖼️ Auto</option>
+              <option value=", photorealistic DSLR photo, 8k ultra sharp detail">, 📸 Photorealistic</option>
+              <option value=", stunning digital art, concept art, artstation HQ trending">, 🎨 Digital Art</option>
+              <option value=", anime style, studio ghibli inspired, vibrant pastel colors">, 🌸 Anime</option>
+              <option value=", oil painting, impressionist brush strokes, museum masterpiece">, 🖌️ Oil Painting</option>
+              <option value=", cinematic movie still, epic dramatic lighting, anamorphic lens">, 🎬 Cinematic</option>
+              <option value=", soft watercolor painting, delicate brush strokes, dreamy artistic">, 💧 Watercolor</option>
+              <option value=", detailed pencil sketch, fine hatching, classic illustration">, ✏️ Sketch</option>
+              <option value=", minimalist flat design, clean vector illustration, modern">, 📐 Minimalist</option>
+              <option value=", traditional Indian miniature painting, Mughal art style, intricate">, 🏛️ Indian Art</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-lbl">Ratio</label>
+            <select class="ctrl-sel" id="imgRatio">
+              <option value="1344x768">🖥️ 16:9 Landscape</option>
+              <option value="1024x1024">⬛ 1:1 Square</option>
+              <option value="768x1344">📱 9:16 Portrait</option>
+              <option value="1024x768">📺 4:3 Classic</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <label class="ctrl-lbl">Count</label>
+            <select class="ctrl-sel" id="imgCount">
+              <option value="1">1 image</option>
+              <option value="2">2 images</option>
+              <option value="4" selected>4 images</option>
+            </select>
+          </div>
+          <div class="ctrl-group">
+            <label class="ctrl-lbl">Quality</label>
+            <select class="ctrl-sel" id="imgQuality">
+              <option value="true">✨ Enhanced</option>
+              <option value="false">Standard</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="gen-btn cyan-btn" id="imgGenBtn" onclick="ImageGen.run()">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3l14 9-14 9V3z"/></svg>
+          Generate Images
+        </button>
+
+        <div class="quick-ideas">
+          <div class="qi-label">Quick ideas</div>
+          <div class="qi-chips">
+            <button class="qi-chip" onclick="ImageGen.tip('A majestic snow-capped Himalayan peak at golden sunrise, dramatic clouds, wide angle epic shot')">🏔️ Himalaya</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Royal Bengal Tiger resting in lush Indian jungle, intense gaze, golden hour light, wildlife photography')">🐯 Tiger</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Taj Mahal at misty sunrise reflecting in the Yamuna river, soft golden light, peaceful and majestic')">🕌 Taj Mahal</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Vibrant Diwali festival night, thousands of diyas and lanterns, colorful rangoli, joyful celebration')">🪔 Diwali</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Futuristic Mumbai skyline in 2080, neon lights, flying vehicles, cyberpunk megacity, ultra detailed')">🏙️ Future Mumbai</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Divine Indian goddess Durga, golden ethereal glow, intricate jewelry, mythological epic art, detailed')">👸 Goddess</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Serene Kerala backwaters at dawn, wooden houseboat, misty reflections, lush green palms, tranquil')">🛶 Kerala</button>
+            <button class="qi-chip" onclick="ImageGen.tip('Indian street food market at dusk, colorful spices and snacks, warm lights, bustling atmosphere')">🌮 Street food</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right output -->
+      <div class="studio-right" id="imgOutput">
+        <div class="output-placeholder" id="imgPlaceholder">
+          <div class="ph-icon">✨</div>
+          <div class="ph-title">Your images will appear here</div>
+          <div class="ph-sub">Free · Unlimited · No login needed</div>
+        </div>
+        <div class="img-prog-wrap" id="imgProgWrap" style="display:none">
+          <div class="img-prog-bar" id="imgProgBar"></div>
+        </div>
+        <div class="img-grid" id="imgGrid" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ VOICE TAB ══════ -->
+  <section class="tab" id="tab-voice">
+    <div class="voice-center">
+      <div class="voice-card">
+        <div class="voice-orb-wrap" id="voiceOrbWrap">
+          <div class="voice-ring r1"></div>
+          <div class="voice-ring r2"></div>
+          <button class="voice-orb" id="voiceOrb" onclick="Voice.toggle()">
+            <svg width="30" height="30" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 016 0v6a3 3 0 01-3 3z"/></svg>
+          </button>
+        </div>
+        <h2 class="voice-h2" id="voiceStatus">Tap to Speak</h2>
+        <p class="voice-p">Speak in Hindi, Hinglish, or English. AI Bro will respond with voice.</p>
+
+        <div class="voice-transcript-box" id="vTranscriptBox" style="display:none">
+          <div class="vtb-label">You said</div>
+          <div class="vtb-text" id="vTranscriptText"></div>
+        </div>
+
+        <div class="voice-reply-box" id="vReplyBox" style="display:none">
+          <div class="vtb-label">AI Bro replied</div>
+          <div class="vtb-text" id="vReplyText"></div>
+          <button class="replay-btn" onclick="Voice.replay()">🔊 Replay</button>
+        </div>
+
+        <div class="voice-langs">
+          <span class="vlang active" onclick="Voice.setLang('en-US',this)">English</span>
+          <span class="vlang" onclick="Voice.setLang('hi-IN',this)">हिंदी</span>
+          <span class="vlang" onclick="Voice.setLang('en-IN',this)">Hinglish</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="/js/app.js"></script>
+<script src="/js/imageGen.js"></script>
+<script src="/js/voice.js"></script>
+</body>
+</html>
